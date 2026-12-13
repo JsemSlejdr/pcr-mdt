@@ -7,9 +7,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
-        /* ============================================================
-           1. PROMĚNNÉ A ZÁKLADNÍ NASTAVENÍ
-           ============================================================ */
         :root {
             --bg-dark: #090d16;
             --panel-bg: #111827;
@@ -38,9 +35,6 @@
             overflow: hidden;
         }
 
-        /* ============================================================
-           2. TOPBAR
-           ============================================================ */
         .topbar {
             background-color: var(--panel-bg);
             border-bottom: 1px solid var(--border);
@@ -61,9 +55,6 @@
         .dot.red { background-color: var(--alert-red); box-shadow: 0 0 8px var(--alert-red); animation: pulse-red 1s infinite; }
         .topbar-right { display: flex; align-items: center; gap: 15px; font-weight: 600; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
 
-        /* ============================================================
-           3. HLAVNÍ LAYOUT
-           ============================================================ */
         .main-container { display: flex; flex: 1; overflow: hidden; }
         .sidebar { width: 260px; background-color: var(--panel-bg); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px 0; flex-shrink: 0; overflow-y: auto; }
         .sidebar button { background: none; border: none; color: var(--text-muted); padding: 15px 20px; text-align: left; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; border-left: 3px solid transparent; }
@@ -82,9 +73,6 @@
         h2 { font-size: 1.8rem; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
         p { color: var(--text-muted); margin-bottom: 15px; }
 
-        /* ============================================================
-           4. TABULKY A KARTY
-           ============================================================ */
         .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 30px; }
         .card { background-color: var(--panel-bg); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
         .card h3 { color: var(--police-blue); font-size: 1.2rem; margin-bottom: 10px; }
@@ -207,7 +195,6 @@
 
         <main class="content">
 
-            <!-- DISPEČINK -->
             <section id="dispecink" class="page-section active">
                 <h2>Operační dispečink</h2>
                 <div class="card-grid">
@@ -224,12 +211,12 @@
                             <div class="form-group"><label>Jméno a hodnost *</label><input type="text" id="p-name" class="form-control" placeholder="např. pprap. Jan Novák" required></div>
                             <div class="form-group"><label>Vozidlo *</label><input type="text" id="p-vehicle" class="form-control" placeholder="např. Bullhorn Prancer" required></div>
                             <div class="form-group"><label>SPZ *</label><input type="text" id="p-plate" class="form-control" placeholder="např. 1AB 2345" required maxlength="12"></div>
-                            <div class="form-group"><label>Status</label>
+                            <div class="form-group"><label>Stav hlídky</label>
                                 <select id="p-status" class="form-control">
-                                    <option value="10-8">10-8 Ve službě</option>
-                                    <option value="10-6">10-6 Zaneprázdněn</option>
-                                    <option value="10-23">10-23 Na místě</option>
-                                    <option value="10-99">10-99 NOUZE</option>
+                                    <option value="Volno">Volno (10-8)</option>
+                                    <option value="Výjezd">Výjezd (10-6)</option>
+                                    <option value="Na místě">Na místě (10-23)</option>
+                                    <option value="Nouze">Nouze! (10-99)</option>
                                 </select>
                             </div>
                             <div class="form-group"><label>Poloha / Činnost *</label><input type="text" id="p-location" class="form-control" placeholder="např. Palackého třída - hlídka" required></div>
@@ -252,13 +239,12 @@
                 </div>
                 <h3>Aktivní hlídky ve městě</h3>
                 <table id="patrol-table">
-                    <thead><tr><th>Volací znak</th><th>Policista</th><th>Vozidlo</th><th>SPZ</th><th>Status</th><th>Poloha</th><th>Akce</th></tr></thead>
+                    <thead><tr><th>Volací znak</th><th>Policista</th><th>Vozidlo</th><th>SPZ</th><th>Stav</th><th>Poloha</th><th>Akce</th></tr></thead>
                     <tbody></tbody>
                 </table>
-                <button class="panic-btn" id="panic-btn" onclick="triggerPanic()">🚨 PANIC 10-99</button>
+                <button class="panic-btn" id="panic-btn" onclick="triggerPanic()">🚨 NOUZE (TÍSŇOVÉ VOLÁNÍ)</button>
             </section>
 
-            <!-- UDÁLOSTI -->
             <section id="udalosti" class="page-section">
                 <h2>Události a výjezdy</h2>
                 <div class="card-grid">
@@ -292,7 +278,6 @@
                 </div>
             </section>
 
-            <!-- MAPA -->
             <section id="mapa" class="page-section">
                 <h2>Taktická mapa a přehled města</h2>
                 <p>Klikni na modrý bod pro zobrazení informací o lokalitě.</p>
@@ -331,7 +316,6 @@
                 </div>
             </section>
 
-            <!-- HODNOSTI -->
             <section id="hodnosti" class="page-section">
                 <h2>Struktura a vizuální hodnosti PČR</h2>
                 <h3 class="rank-section-title">Praporčické hodnosti</h3>
@@ -364,7 +348,6 @@
                 </div>
             </section>
 
-            <!-- ODBORY -->
             <section id="odbory" class="page-section">
                 <h2>Oddělení a náplň práce</h2>
                 <div class="card-grid">
@@ -389,7 +372,6 @@
                 </table>
             </section>
 
-            <!-- EVIDENCE -->
             <section id="evidence" class="page-section">
                 <h2>Evidence – Pokuty, zadržení a pátrání</h2>
                 <p style="font-size: 0.9rem;">Data se ukládají do cloudu a vidí je všichni.</p>
@@ -439,7 +421,6 @@
                 </div>
             </section>
 
-            <!-- VÝPLATY -->
             <section id="vyplaty" class="page-section">
                 <h2>Platové třídy a výplaty</h2>
                 <p>Přehled výplat v herní měně (Kč) za odsloužené hodiny a rizikové příplatky.</p>
@@ -510,7 +491,6 @@
                 </div>
             </section>
 
-            <!-- KODEX -->
             <section id="kodex" class="page-section">
                 <h2>Etický kodex a služební předpisy PČR</h2>
                 <div class="card" style="margin-bottom: 25px;">
@@ -564,7 +544,6 @@
                 </div>
             </section>
 
-            <!-- LOG -->
             <section id="log" class="page-section">
                 <h2>📜 Log událostí</h2>
                 <p>Centrální přehled všech akcí v systému. Ukládá se do cloudu.</p>
@@ -581,43 +560,20 @@
 
     <div class="panic-modal" id="panic-modal">
         <div class="panic-content">
-            <h2>10-99</h2>
-            <p>AKTIVOVÁN PANIC BUTTON! VŠECHNY JEDNOTKY OKAMŽITĚ NA MÍSTO!</p>
+            <h2>TÍSŇOVÉ VOLÁNÍ</h2>
+            <p>AKTIVOVÁNO TÍSŇOVÉ VOLÁNÍ! VŠECHNY JEDNOTKY OKAMŽITĚ NA MÍSTO!</p>
             <button class="btn" onclick="closePanic()" style="background: white; color: var(--alert-red); font-size: 1.1rem; padding: 15px 30px;">ZRUŠIT POPLACH</button>
         </div>
     </div>
 
-    <!-- NAČTENÍ SUPABASE KNIHOVNY -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script>
-        // ============================================================
-        // 1. NASTAVENÍ PŘIPOJENÍ K DATABÁZI (ZDE VLOŽTE SVÉ ÚDAJE!)
-        // ============================================================
-        const SUPABASE_URL = 'VLOŽTE_SEM_VASE_PROJECT_URL'; // např. 'https://xyz.supabase.co'
-        const SUPABASE_ANON_KEY = 'VLOŽTE_SEM_VAS_ANON_KEY'; // dlouhý text začínající 'eyJ...'
+        const SUPABASE_URL = 'https://wvlolmlcweydskbagkrq.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_ezd1QJDrn4Ar3BjqSI_hCw_WnhvaU79';
         
-        // Inicializace klienta
         const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // ============================================================
-        // 2. STAV APLIKACE
-        // ============================================================
-        const CALLSIGNS = [];
-        for (let i = 100; i <= 115; i++) CALLSIGNS.push(`DE-${i}`);
-        
-        let patrols = [];
-        let events = [];
-        let fines = [];
-        let detentions = [];
-        let wanted = [];
-        let logEntries = [];
-        
-        let occupiedCallsigns = []; 
-
-        // ============================================================
-        // 3. ZÁKLADNÍ UI FUNKCE
-        // ============================================================
         function switchTab(tabId) {
             document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.sidebar button[data-target]').forEach(b => b.classList.remove('active'));
@@ -648,9 +604,11 @@
             if (btn) { btn.classList.add('active', 'btn-primary'); btn.classList.remove('btn-secondary'); }
         }
 
-        // ============================================================
-        // 4. NAČTENÍ DAT Z DATABÁZE
-        // ============================================================
+        const CALLSIGNS = [];
+        for (let i = 100; i <= 115; i++) CALLSIGNS.push(`DE-${i}`);
+        
+        let patrols = [], events = [], fines = [], detentions = [], wanted = [], logEntries = [], occupiedCallsigns = []; 
+
         async function loadAllData() {
             try {
                 const { data: pData } = await supabase.from('patrols').select('*').order('id', { ascending: true });
@@ -680,28 +638,16 @@
             }
         }
 
-        // ============================================================
-        // 5. LOGY
-        // ============================================================
         async function addLog(type, msg) {
-            try {
-                await supabase.from('logs').insert([{ type, message: msg }]);
-            } catch (err) {
-                console.error("Chyba při ukládání logu:", err);
-            }
+            try { await supabase.from('logs').insert([{ type, message: msg }]); } catch (err) {}
         }
 
         function renderLog() {
             const full = document.getElementById('full-log');
             const mini = document.getElementById('mini-log');
-            
-            const formatTime = (isoString) => {
-                if (!isoString) return '';
-                return new Date(isoString).toLocaleString('cs-CZ');
-            };
+            const formatTime = (isoString) => { if (!isoString) return ''; return new Date(isoString).toLocaleString('cs-CZ'); };
 
-            const html = logEntries.length === 0
-                ? '<li class="empty-state">Žádné záznamy.</li>'
+            const html = logEntries.length === 0 ? '<li class="empty-state">Žádné záznamy.</li>'
                 : logEntries.map(l => `<li><span class="log-type ${l.type}">${l.type.toUpperCase()}</span><span class="log-time">${formatTime(l.created_at)}</span><span class="log-msg">${l.message}</span></li>`).join('');
             
             full.innerHTML = html;
@@ -709,14 +655,9 @@
         }
 
         async function clearLog() {
-            if (confirm('Opravdu vymazat celý log?')) {
-                await supabase.from('logs').delete().neq('id', 0);
-            }
+            if (confirm('Opravdu vymazat celý log?')) await supabase.from('logs').delete().neq('id', 0);
         }
 
-        // ============================================================
-        // 6. HLÍDKY
-        // ============================================================
         function updateCallsignSelect() {
             const select = document.getElementById('p-callsign');
             const currentVal = select.value;
@@ -742,14 +683,13 @@
                 tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Žádné aktivní hlídky.</td></tr>';
             } else {
                 patrols.forEach((p) => {
-                    const statusClass = p.status === '10-99' ? 'emergency' : (p.status === '10-6' || p.status === '10-23') ? 'busy' : 'available';
-                    const statusText = { '10-8': '10-8 Ve službě', '10-6': '10-6 Zaneprázdněn', '10-23': '10-23 Na místě', '10-99': '10-99 NOUZE' }[p.status] || p.status;
+                    const statusClass = p.status === 'Nouze' ? 'emergency' : (p.status === 'Výjezd' || p.status === 'Na místě') ? 'busy' : 'available';
                     tbody.innerHTML += `<tr>
                         <td><strong>${p.callsign}</strong></td>
                         <td>${p.name}</td>
                         <td>${p.vehicle}</td>
                         <td><code style="background: #0d131f; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem;">${p.plate}</code></td>
-                        <td><span class="badge ${statusClass}">${statusText}</span></td>
+                        <td><span class="badge ${statusClass}">${p.status}</span></td>
                         <td>${p.location}</td>
                         <td>
                             <button class="btn btn-secondary btn-sm" onclick="editPatrol(${p.id})">Upravit</button>
@@ -766,16 +706,11 @@
         }
 
         function updatePatrolStatusDot() {
-            const hasEmergency = patrols.some(p => p.status === '10-99');
+            const hasEmergency = patrols.some(p => p.status === 'Nouze');
             const dot = document.getElementById('status-dot');
             const text = document.getElementById('status-text');
-            if (hasEmergency) {
-                dot.className = 'dot red';
-                text.textContent = 'KÓD ČERVENÝ';
-            } else {
-                dot.className = 'dot green';
-                text.textContent = 'KÓD ZELENÝ';
-            }
+            if (hasEmergency) { dot.className = 'dot red'; text.textContent = 'KÓD ČERVENÝ'; }
+            else { dot.className = 'dot green'; text.textContent = 'KÓD ZELENÝ'; }
         }
 
         function editPatrol(id) {
@@ -824,33 +759,25 @@
             };
             
             if (!data.name || !data.vehicle || !data.plate || !data.location) {
-                alert('Vyplň všechna povinná pole!');
-                return;
+                alert('Vyplň všechna povinná pole!'); return;
             }
 
             if (editId !== '') {
                 const old = patrols.find(x => x.id == editId);
                 if (old.callsign !== callsign && occupiedCallsigns.includes(callsign)) {
-                    alert('Tento volací znak už je obsazen jinou hlídkou!');
-                    return;
+                    alert('Tento volací znak už je obsazen jinou hlídkou!'); return;
                 }
                 await supabase.from('patrols').update(data).eq('id', editId);
                 addLog('info', `Upravena hlídka ${callsign} (${data.name})`);
                 cancelPatrolEdit();
             } else {
-                if (occupiedCallsigns.includes(callsign)) {
-                    alert('Tento volací znak je již obsazen!');
-                    return;
-                }
+                if (occupiedCallsigns.includes(callsign)) { alert('Tento volací znak je již obsazen!'); return; }
                 await supabase.from('patrols').insert([data]);
                 addLog('success', `Přidána hlídka ${callsign} (${data.name}) – ${data.vehicle} [${data.plate}]`);
                 this.reset();
             }
         });
 
-        // ============================================================
-        // 7. UDÁLOSTI
-        // ============================================================
         function updateEventCallsignSelect() {
             const sel = document.getElementById('e-assigned');
             const currentVal = sel.value;
@@ -868,10 +795,7 @@
             const list = document.getElementById('active-events-list');
             document.getElementById('active-event-count').textContent = events.length;
             document.getElementById('stat-events').textContent = events.length;
-            if (events.length === 0) {
-                list.innerHTML = '<li class="empty-state">Žádné aktivní události.</li>';
-                return;
-            }
+            if (events.length === 0) { list.innerHTML = '<li class="empty-state">Žádné aktivní události.</li>'; return; }
             list.innerHTML = events.map((ev) => {
                 const prioClass = { low: 'priority-low', mid: 'priority-mid', high: 'priority-high', critical: 'priority-critical' }[ev.priority] || 'priority-mid';
                 const prioText = { low: 'Nízká', mid: 'Střední', high: 'Vysoká', critical: 'Kritická' }[ev.priority] || ev.priority;
@@ -908,45 +832,31 @@
             this.reset();
         });
 
-        // ============================================================
-        // 8. PANIC
-        // ============================================================
         let audioCtx = null;
         function beep() {
             try {
                 if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const o = audioCtx.createOscillator();
-                const g = audioCtx.createGain();
+                const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
                 o.connect(g); g.connect(audioCtx.destination);
-                o.frequency.value = 880;
-                o.type = 'square';
-                g.gain.value = 0.1;
-                o.start();
-                setTimeout(() => { o.stop(); }, 200);
+                o.frequency.value = 880; o.type = 'square'; g.gain.value = 0.1;
+                o.start(); setTimeout(() => { o.stop(); }, 200);
             } catch {}
         }
 
         async function triggerPanic() {
-            if (!confirm('Opravdu aktivovat PANIC 10-99? Všechny jednotky budou upozorněny.')) return;
+            if (!confirm('Opravdu aktivovat tísňové volání? Všechny jednotky budou upozorněny.')) return;
             document.getElementById('panic-modal').classList.add('active');
-            addLog('danger', '🚨 AKTIVOVÁN PANIC 10-99!');
-            beep();
-            setTimeout(beep, 300);
-            setTimeout(beep, 600);
-            
-            const firstAvail = patrols.find(p => p.status !== '10-99');
-            if (firstAvail) {
-                await supabase.from('patrols').update({ status: '10-99' }).eq('id', firstAvail.id);
-            }
-        }
-        function closePanic() {
-            document.getElementById('panic-modal').classList.remove('active');
-            addLog('info', 'Panic 10-99 deaktivován.');
+            addLog('danger', '🚨 AKTIVOVÁNO TÍSŇOVÉ VOLÁNÍ!');
+            beep(); setTimeout(beep, 300); setTimeout(beep, 600);
+            const firstAvail = patrols.find(p => p.status !== 'Nouze');
+            if (firstAvail) await supabase.from('patrols').update({ status: 'Nouze' }).eq('id', firstAvail.id);
         }
 
-        // ============================================================
-        // 9. MAPA
-        // ============================================================
+        function closePanic() {
+            document.getElementById('panic-modal').classList.remove('active');
+            addLog('info', 'Tísňové volání deaktivováno.');
+        }
+
         const locations = {
             zamek: { title: "Zámek Pardubice", type: "Kulturní památka / Turistická zóna", risk: "Nízké (časté krádeže kapesní)", recommend: "Pravidelné pěší hlídky, monitorování kamerami." },
             nadrazi: { title: "Hlavní nádraží", type: "Dopravní uzel", risk: "Střední (kapesní krádeže, bezdomovci)", recommend: "Zvýšený dohled, spolupráce s SŽDC." },
@@ -968,9 +878,6 @@
             if (evt && evt.target) evt.target.classList.add('active');
         }
 
-        // ============================================================
-        // 10. EVIDENCE
-        // ============================================================
         function renderEvidence() {
             const formatDate = (iso) => new Date(iso).toLocaleDateString('cs-CZ');
 
@@ -997,12 +904,10 @@
             e.preventDefault();
             const amount = parseInt(document.getElementById('f-amount').value);
             if (amount < 1) { alert('Částka musí být alespoň 1 Kč.'); return; }
-            
             const data = {
                 name: document.getElementById('f-name').value.trim(),
                 reason: document.getElementById('f-reason').value.trim(),
-                amount,
-                officer: document.getElementById('f-officer').value.trim()
+                amount, officer: document.getElementById('f-officer').value.trim()
             };
             await supabase.from('fines').insert([data]);
             addLog('warn', `Nová pokuta pro ${data.name} – ${amount} Kč`);
@@ -1013,12 +918,10 @@
             e.preventDefault();
             const time = parseInt(document.getElementById('d-time').value);
             if (time < 1) { alert('Doba musí být alespoň 1 minuta.'); return; }
-            
             const data = {
                 name: document.getElementById('d-name').value.trim(),
                 reason: document.getElementById('d-reason').value.trim(),
-                time,
-                officer: document.getElementById('d-officer').value.trim()
+                time, officer: document.getElementById('d-officer').value.trim()
             };
             await supabase.from('detentions').insert([data]);
             addLog('danger', `Nové zadržení: ${data.name} (${time} min)`);
@@ -1038,13 +941,9 @@
             this.reset();
         });
 
-        // ============================================================
-        // 11. RESET DATABÁZE (Nové tlačítko v menu)
-        // ============================================================
         async function resetAllData() {
             if (!confirm('Opravdu smazat VŠECHNA data z databáze? Tato akce je nevratná!')) return;
             if (!confirm('Fakt vážně? Všechny hlídky, události, pokuty, pátrání i log budou smazány.')) return;
-            
             try {
                 await supabase.from('patrols').delete().neq('id', 0);
                 await supabase.from('events').delete().neq('id', 0);
@@ -1052,18 +951,13 @@
                 await supabase.from('detentions').delete().neq('id', 0);
                 await supabase.from('wanted').delete().neq('id', 0);
                 await supabase.from('logs').delete().neq('id', 0);
-                
                 alert('Všechna data byla smazána.');
                 loadAllData();
             } catch (err) {
-                console.error(err);
                 alert('Chyba při mazání dat.');
             }
         }
 
-        // ============================================================
-        // 12. REALTIME SYNCHRONIZACE
-        // ============================================================
         function setupRealtime() {
             supabase.channel('schema-db-changes')
                 .on('postgres_changes', { event: '*', schema: 'public' }, (payload) => {
@@ -1072,14 +966,9 @@
                 .subscribe();
         }
 
-        // Spuštění při načtení stránky
         window.addEventListener('DOMContentLoaded', () => {
-            if (SUPABASE_URL === 'VLOŽTE_SEM_VASE_PROJECT_URL') {
-                alert("Nezapomněl jsi vložit SUPABASE_URL a SUPABASE_ANON_KEY do kódu? Bez toho databáze nebude fungovat!");
-            } else {
-                loadAllData();
-                setupRealtime();
-            }
+            loadAllData();
+            setupRealtime();
         });
     </script>
 </body>
